@@ -37,6 +37,9 @@ AI is leverage, not the product. I care about what happens when a provider is sl
 
 **[Read the case study in the repository →](https://github.com/Yili-code/Crypto-Flash)**
 
+
+**Open-source milestone (October 2026):** Crypto Flash was [listed on the XERJ Corpus Hub contributor page](https://hub.xerj.org/contributors/Yili-code), providing a public reference to this project. This is an inclusion acknowledgement, not a technical certification.
+
 ## Three problems, three time horizons
 
 | Project | Problem | Time horizon | Current evidence |
