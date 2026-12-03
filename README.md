@@ -1,67 +1,87 @@
-<p align="center">
-  <img src="./assets/profile-banner.svg" alt="Yili — Product, backend, reliable AI systems" width="100%" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/systems/hero-dark.svg">
+  <img alt="YiLi · Backend systems and product engineering" src="./assets/systems/hero-light.svg" width="100%">
+</picture>
 
-<p align="center">
-  Computer Science @ NTOU &nbsp;·&nbsp; Product-minded backend builder &nbsp;·&nbsp; Taiwan
-</p>
+# I build reliable backend systems for everyday decisions
 
-<p align="center">
-  <a href="https://yili-code.github.io">Portfolio</a> ·
-  <a href="https://github.com/Yili-code/Crypto-Flash">Crypto Flash</a> ·
-  <a href="https://github.com/Yili-code/Mnemosyne">Mnemosyne</a> ·
-  <a href="https://github.com/Yili-code/News-Agent">News Agent</a> ·
-  <a href="mailto:yili.code@gmail.com">Email</a>
-</p>
+I’m a computer science student at National Taiwan Ocean University. I build tools that turn noisy inputs into timely action. I work on the parts that keep them useful after launch: persistent state, failure recovery, and reliable delivery.
 
-## What I build
+[Portfolio](https://yili-code.github.io/) · [Contact](mailto:yili.code@gmail.com)
 
-I turn problems I encounter in daily life into reliable, AI-powered tools. I like the part after the demo works: deciding what matters, handling failure, operating the system, and learning from real use.
+## Selected work
 
-AI is leverage, not the product. I care about what happens when a provider is slow, a scheduled job is delayed, state must survive another run, or an automated message is not useful enough to keep.
+### [Crypto Flash](https://github.com/Yili-code/Crypto-Flash)
 
-**[See the systems, real product output, and operating evidence →](https://yili-code.github.io/#work)**
+<a href="https://github.com/Yili-code/Crypto-Flash">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/systems/crypto-flash-dark.svg">
+  <img alt="Crypto Flash repository" src="./assets/systems/crypto-flash-light.svg" width="100%">
+</picture>
+</a>
 
-## Featured project · Crypto Flash
+**Operating case study.** Turn high-volume market updates into timely Telegram context. Bounded queues, WebSocket recovery, and rate-limit retries.
 
-> Real-time market context for a Telegram group without the raw-feed noise.
+The repository includes output screenshots and an operating case study.
 
-[**Crypto Flash**](https://github.com/Yili-code/Crypto-Flash) has been running for about two months in a 10-member Telegram group. I use the group as a small, real operating environment: observe how information lands, propose improvements, and refine the delivery format with the people receiving it.
+### [WelfareBridge](https://github.com/Yili-code/WelfareBridge)
 
-| Ingestion | Runtime | Delivery |
-| --- | --- | --- |
-| WebSocket reconnects and idle-timeout recovery | Bounded queues and back-pressure control | Telegram throttling and rate-limit retries |
-| News, RSS, and YouTube monitoring | Persistent state across scheduled runs | Search, daily digests, and event timelines |
+<a href="https://github.com/Yili-code/WelfareBridge">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/systems/welfarebridge-dark.svg">
+  <img alt="WelfareBridge repository" src="./assets/systems/welfarebridge-light.svg" width="100%">
+</picture>
+</a>
 
-`Python` `asyncio` `WebSockets` `Gemini API` `Telegram Bot API` `GitHub Actions` `pytest`
+**Team project.** Help people find Taiwanese welfare programs and see why they may qualify. Official-source ingestion, rule-based matching, and source references.
 
-**[Read the case study in the repository →](https://github.com/Yili-code/Crypto-Flash)**
+The public integration log documents backend and browser tests from September 2026.
 
+### [Chronos](https://github.com/Yili-code/Chronos)
 
-**Open-source milestone (October 2026):** Crypto Flash was [listed on the XERJ Corpus Hub contributor page](https://hub.xerj.org/contributors/Yili-code), providing a public reference to this project. This is an inclusion acknowledgement, not a technical certification.
+<a href="https://github.com/Yili-code/Chronos">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/systems/chronos-dark.svg">
+  <img alt="Chronos repository" src="./assets/systems/chronos-light.svg" width="100%">
+</picture>
+</a>
 
-## Three problems, three time horizons
+**Self-hosted · in development.** Turn natural-language tasks and deadlines into a usable plan. Telegram task input, persistent state, and deadline-based planning.
 
-| Project | Problem | Time horizon | Current evidence |
-| --- | --- | --- | --- |
-| **[Crypto Flash](https://github.com/Yili-code/Crypto-Flash)** | Turn high-volume crypto and macro updates into timely context | Minutes | Operating for about two months in a 10-member Telegram group |
-| **[News Agent](https://github.com/Yili-code/News-Agent)** | Compress software, AI, and startup news into a focused briefing | Daily | Scheduled pipeline with persisted history and Telegram delivery |
-| **[Mnemosyne](https://github.com/Yili-code/Mnemosyne)** | Turn words I encounter into structured cards and spaced review | Days to months | Deployed, owner-only alpha that I use myself |
+The repository documents local setup and verification.
 
-Together, they explore one recurring question: **how can a small system turn noisy inputs into useful action at the right time?**
+### [ClearGraph](https://github.com/Yili-code/cleargraph)
 
-## How I work
+<a href="https://github.com/Yili-code/cleargraph">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/systems/cleargraph-dark.svg">
+  <img alt="ClearGraph repository" src="./assets/systems/cleargraph-light.svg" width="100%">
+</picture>
+</a>
 
-I work best when I can help define the problem, challenge assumptions, and own delivery—not only implement a predetermined solution. I prefer small, testable changes; explicit failure boundaries; and claims that match the available evidence.
+**Devnet-oriented prototype.** Simplify group debts while respecting settlement limits. Capacity-constrained graph optimization and multi-party transaction signing.
 
-**Backend** &nbsp; `Python` `FastAPI` `REST APIs`<br>
-**Data** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `SQLite` `Firestore` `Redis`<br>
-**Delivery** &nbsp; `Docker` `GitHub Actions` `Google Cloud Run` `Telegram Bot API`<br>
-**Quality** &nbsp;&nbsp;&nbsp; `pytest` `unittest` `Ruff`
+The repository records solver tests and an offline signed-transaction demo.
 
-## Let's build
+### [Mnemosyne](https://github.com/Yili-code/Mnemosyne)
 
-I am open to early-stage product collaborations, technical co-founder conversations, and backend engineering opportunities with people who care about shipping useful software.
+<a href="https://github.com/Yili-code/Mnemosyne">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/systems/mnemosyne-dark.svg">
+  <img alt="Mnemosyne repository" src="./assets/systems/mnemosyne-light.svg" width="100%">
+</picture>
+</a>
 
-- **Portfolio:** [yili-code.github.io](https://yili-code.github.io)
-- **Contact:** [yili.code@gmail.com](mailto:yili.code@gmail.com)
+**Owner-only alpha.** Bring new vocabulary back when it is time to recall it. Structured flashcards and recall-graded spaced repetition.
+
+The repository includes screenshots from the deployed owner-only workflow.
+
+## Open source
+
+- [Apache Airflow PR #77554](https://github.com/apache/airflow/pull/77554) · A UI fix for task instance notes after navigation. Open for review.
+
+- [XERJ Corpus Hub](https://hub.xerj.org/contributors/Yili-code) · Crypto Flash was selected as a reference implementation and is publicly indexed with attribution.
+
+## Collaboration
+
+I’m open to backend engineering opportunities and early-stage product collaborations. [See my portfolio](https://yili-code.github.io/) or [get in touch](mailto:yili.code@gmail.com).

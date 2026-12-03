@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Crypto Flash",
+    "repo": "Crypto-Flash",
+    "status": "Operating case study",
+    "problem": "Turn high-volume market updates into timely Telegram context.",
+    "mechanism": "Bounded queues, WebSocket recovery, and rate-limit retries.",
+    "evidence": "The repository includes output screenshots and an operating case study.",
+    "diagram": "queue"
+  },
+  {
+    "name": "WelfareBridge",
+    "repo": "WelfareBridge",
+    "status": "Team project",
+    "problem": "Help people find Taiwanese welfare programs and see why they may qualify.",
+    "mechanism": "Official-source ingestion, rule-based matching, and source references.",
+    "evidence": "The public integration log documents backend and browser tests from September 2026.",
+    "diagram": "sources"
+  },
+  {
+    "name": "Chronos",
+    "repo": "Chronos",
+    "status": "Self-hosted · in development",
+    "problem": "Turn natural-language tasks and deadlines into a usable plan.",
+    "mechanism": "Telegram task input, persistent state, and deadline-based planning.",
+    "evidence": "The repository documents local setup and verification.",
+    "diagram": "schedule"
+  },
+  {
+    "name": "ClearGraph",
+    "repo": "cleargraph",
+    "status": "Devnet-oriented prototype",
+    "problem": "Simplify group debts while respecting settlement limits.",
+    "mechanism": "Capacity-constrained graph optimization and multi-party transaction signing.",
+    "evidence": "The repository records solver tests and an offline signed-transaction demo.",
+    "diagram": "graph"
+  },
+  {
+    "name": "Mnemosyne",
+    "repo": "Mnemosyne",
+    "status": "Owner-only alpha",
+    "problem": "Bring new vocabulary back when it is time to recall it.",
+    "mechanism": "Structured flashcards and recall-graded spaced repetition.",
+    "evidence": "The repository includes screenshots from the deployed owner-only workflow.",
+    "diagram": "recall"
+  }
+]

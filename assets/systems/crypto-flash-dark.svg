@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="186" viewBox="0 0 900 186" role="img" aria-labelledby="title">
+<title id="title">Crypto Flash: Feeds → queue → delivery</title>
+
+<defs>
+  <pattern id="diagram-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+    <path d="M16 0H0V16" fill="none" stroke="#35545b" opacity=".55"/>
+  </pattern>
+</defs>
+<rect x="1" y="1" width="898" height="184" rx="14" fill="#0b1821" stroke="#35545b" stroke-width="2"/>
+<path d="M27 28v128" stroke="#4DE6C2" stroke-width="4" stroke-linecap="round"/>
+<rect x="619" y="18" width="250" height="150" rx="10" fill="#10232d" stroke="#35545b"/>
+<rect x="620" y="19" width="248" height="148" rx="10" fill="url(#diagram-grid)"/>
+<g transform="translate(657 50) scale(1.75)" fill="#10232d" stroke="#4DE6C2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 25h17m18 0h17m18 0h17"/><rect x="22" y="17" width="18" height="16" rx="2"/><rect x="57" y="17" width="18" height="16" rx="2"/><path d="m87 20 5 5-5 5"/>
+</g>
+<g font-family="Consolas, monospace">
+  <text x="53" y="51" fill="#4DE6C2" font-size="20">OPERATING CASE STUDY</text>
+  <text x="50" y="108" fill="#eaf5f8" font-weight="700" font-size="52">Crypto Flash</text>
+  <text x="54" y="153" fill="#adc7ce" font-size="23">Feeds → queue → delivery</text>
+</g>
+<path d="M831 50l15-15m-11 0h11v11" fill="none" stroke="#4DE6C2" stroke-width="2"/>
+
+</svg>

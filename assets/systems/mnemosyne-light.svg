@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="186" viewBox="0 0 900 186" role="img" aria-labelledby="title">
+<title id="title">Mnemosyne: Capture → recall → next review</title>
+
+<defs>
+  <pattern id="diagram-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+    <path d="M16 0H0V16" fill="none" stroke="#a5c2bd" opacity=".55"/>
+  </pattern>
+</defs>
+<rect x="1" y="1" width="898" height="184" rx="14" fill="#eef6f5" stroke="#a5c2bd" stroke-width="2"/>
+<path d="M27 28v128" stroke="#8D472F" stroke-width="4" stroke-linecap="round"/>
+<rect x="619" y="18" width="250" height="150" rx="10" fill="#ffffff" stroke="#a5c2bd"/>
+<rect x="620" y="19" width="248" height="148" rx="10" fill="url(#diagram-grid)"/>
+<g transform="translate(657 50) scale(1.75)" fill="#ffffff" stroke="#8D472F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 39h84M20 39V22m19 17V16m23 23V10m28 29V4"/><circle cx="20" cy="22" r="3"/><circle cx="39" cy="16" r="3"/><circle cx="62" cy="10" r="3"/><circle cx="90" cy="4" r="3"/>
+</g>
+<g font-family="Consolas, monospace">
+  <text x="53" y="51" fill="#8D472F" font-size="20">OWNER-ONLY ALPHA</text>
+  <text x="50" y="108" fill="#102c32" font-weight="700" font-size="52">Mnemosyne</text>
+  <text x="54" y="153" fill="#36555c" font-size="23">Capture → recall → next review</text>
+</g>
+<path d="M831 50l15-15m-11 0h11v11" fill="none" stroke="#8D472F" stroke-width="2"/>
+
+</svg>
