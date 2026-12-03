@@ -121,14 +121,38 @@ def project_panel(kind):
             + '<path class="aux" d="M481 142v39h280v-40"/><text x="531" y="204" class="detail">unknown conditions stay explicit</text>'
         )
     if kind == "schedule":
-        return (
-            '<path class="trace" d="M42 167h803m-532 0v-35m237 35v-66m233 66v-98"/>'
-            '<path class="aux" d="M180 167V70m195 97V70m195 97V70m195 97V70"/>'
-            + station(45, 76, 184, "TASK INBOX", "Telegram input")
-            + station(260, 73, 168, "BREAK DOWN", "work units")
-            + station(489, 42, 168, "PLACE WORK", "available time")
-            + '<path class="trace" d="m771 38 30 12-30 12zm0 0v103"/><text x="697" y="195" class="label">DEADLINE</text>'
-        )
+        return """
+<g transform="translate(8 23)">
+  <text x="21" y="18" class="detail">EXAMPLE · PROJECT REPORT</text>
+  <text x="859" y="18" text-anchor="end" fill="currentColor" class="label">PLAN BACK FROM DEADLINE</text>
+
+  <rect x="20" y="34" width="858" height="145" rx="7" class="station"/>
+  <path class="aux" d="M20 66h858M20 105h858M20 145h858M178 34v145M410 34v145M642 34v145"/>
+  <g class="detail">
+    <text x="39" y="55">CALENDAR</text><text x="192" y="55">MON</text>
+    <text x="423" y="55">TUE</text><text x="655" y="55">WED</text>
+    <text x="39" y="91">Morning</text><text x="39" y="131">Afternoon</text>
+    <text x="39" y="168">Evening</text>
+  </g>
+
+  <path class="aux" opacity=".5" d="M200 75l19 22m4-22 19 22m4-22 19 22m4-22 19 22m4-22 19 22m4-22 19 22m4-22 19 22m4-22 19 22"/>
+  <rect x="199" y="73" width="183" height="25" rx="4" class="station"/>
+  <text x="212" y="91" class="detail">Already booked</text>
+
+  <g style="fill:currentColor;fill-opacity:.17;stroke:currentColor;stroke-width:1.4">
+    <rect x="195" y="112" width="199" height="27" rx="4"/>
+    <rect x="426" y="112" width="199" height="27" rx="4"/>
+    <rect x="657" y="73" width="201" height="25" rx="4"/>
+  </g>
+  <g class="label">
+    <text x="208" y="131">01 · Gather sources</text>
+    <text x="439" y="131">02 · Write draft</text>
+    <text x="670" y="91">03 · Review</text>
+  </g>
+  <path d="M658 159h202" stroke="currentColor" stroke-width="1.6"/>
+  <text x="858" y="173" text-anchor="end" fill="currentColor" font-family="Consolas,monospace" font-weight="700" font-size="15">DUE · 18:00</text>
+  <path d="M625 152H400m9-5-9 5 9 5m248-45-25 18m9-3-9 3 3-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>"""
     if kind == "graph":
         return (
             '<path class="aux" d="m102 150 106-83 119 83H102m106-83v83"/>'
@@ -149,6 +173,7 @@ def project_panel(kind):
 def card(project, theme):
     bg, panel, ink, muted, accent, line = COLORS[theme]
     kind = project["diagram"]
+    color_attr = f' color="{accent}"' if kind == "schedule" else ""
     body = f"""
 <defs>
   <pattern id="cells" width="18" height="18" patternUnits="userSpaceOnUse">
@@ -170,7 +195,7 @@ def card(project, theme):
 <text x="872" y="58" text-anchor="end" fill="{muted}" font-size="17">{escape(project["status"].upper())}</text>
 <rect x="24" y="89" width="852" height="188" rx="8" fill="{panel}" stroke="{line}"/>
 <rect x="25" y="90" width="850" height="186" rx="7" fill="url(#cells)"/>
-<g transform="translate(31 76) scale(.93)">{project_panel(kind)}</g>
+<g{color_attr} transform="translate(31 76) scale(.93)">{project_panel(kind)}</g>
 <text x="25" y="301" fill="{accent}" font-size="15">{CAPTIONS[kind]}</text>
 <text x="873" y="301" text-anchor="end" fill="{muted}" font-size="14">SYSTEM DIAGRAM</text>
 """
