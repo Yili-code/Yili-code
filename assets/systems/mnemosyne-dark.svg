@@ -1,23 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="186" viewBox="0 0 900 186" role="img" aria-labelledby="title">
-<title id="title">Mnemosyne: Capture → recall → next review</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="316" viewBox="0 0 900 316" role="img" aria-labelledby="title">
+<title id="title">Mnemosyne: recall-graded review</title>
 
 <defs>
-  <pattern id="diagram-grid" width="16" height="16" patternUnits="userSpaceOnUse">
-    <path d="M16 0H0V16" fill="none" stroke="#35545b" opacity=".55"/>
+  <pattern id="cells" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#333640" opacity=".78"/>
   </pattern>
 </defs>
-<rect x="1" y="1" width="898" height="184" rx="14" fill="#0b1821" stroke="#35545b" stroke-width="2"/>
-<path d="M27 28v128" stroke="#F6B299" stroke-width="4" stroke-linecap="round"/>
-<rect x="619" y="18" width="250" height="150" rx="10" fill="#10232d" stroke="#35545b"/>
-<rect x="620" y="19" width="248" height="148" rx="10" fill="url(#diagram-grid)"/>
-<g transform="translate(657 50) scale(1.75)" fill="#10232d" stroke="#F6B299" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M8 39h84M20 39V22m19 17V16m23 23V10m28 29V4"/><circle cx="20" cy="22" r="3"/><circle cx="39" cy="16" r="3"/><circle cx="62" cy="10" r="3"/><circle cx="90" cy="4" r="3"/>
-</g>
-<g font-family="Consolas, monospace">
-  <text x="53" y="51" fill="#F6B299" font-size="20">OWNER-ONLY ALPHA</text>
-  <text x="50" y="108" fill="#eaf5f8" font-weight="700" font-size="52">Mnemosyne</text>
-  <text x="54" y="153" fill="#adc7ce" font-size="23">Capture → recall → next review</text>
-</g>
-<path d="M831 50l15-15m-11 0h11v11" fill="none" stroke="#F6B299" stroke-width="2"/>
+<style>
+  text {font-family:Consolas,monospace}
+  .trace {fill:none;stroke:#b9bcc6;stroke-width:2;stroke-linecap:round}
+  .aux {fill:none;stroke:#b9bcc6;stroke-opacity:.68;stroke-width:1.25;stroke-dasharray:4 5}
+  .station {fill:#17191e;stroke:#333640;stroke-width:1.4}
+  .nodes {fill:#17191e;stroke:#e77a87;stroke-width:1.4}
+  .label {fill:#f3f3f5;font-size:15px;font-weight:bold}
+  .detail {fill:#b9bcc6;font-size:14px}
+</style>
+<rect x="1" y="1" width="898" height="314" rx="13" fill="#101114" stroke="#333640" stroke-width="2"/>
+<path d="M24 22h48" stroke="#e77a87" stroke-width="4"/>
+<text x="25" y="69" fill="#f3f3f5" font-size="39" font-weight="700">Mnemosyne</text>
+<text x="872" y="58" text-anchor="end" fill="#b9bcc6" font-size="17">OWNER-ONLY ALPHA</text>
+<rect x="24" y="89" width="852" height="188" rx="8" fill="#17191e" stroke="#333640"/>
+<rect x="25" y="90" width="850" height="186" rx="7" fill="url(#cells)"/>
+<g transform="translate(31 76) scale(.93)"><path class="trace" d="M197 151h618m-527 0v-31m130 31v-51m163 51V76m195 75V50"/><path class="aux" d="M288 120l130-20 163-24 195-26"/><g class="nodes"><circle cx="288" cy="120" r="7"/><circle cx="418" cy="100" r="7"/><circle cx="581" cy="76" r="7"/><circle cx="776" cy="50" r="7"/></g>
+<g transform="translate(45 97)">
+  <rect width="142" height="59" rx="5" class="station"/>
+  <text x="12" y="23" class="label">FLASHCARD</text>
+  <text x="12" y="44" class="detail">cue → recall</text>
+</g><text x="257" y="181" class="detail">first review</text><text x="706" y="181" class="detail">later review</text></g>
+<text x="25" y="301" fill="#e77a87" font-size="15">RECALL-GRADED REVIEW</text>
+<text x="873" y="301" text-anchor="end" fill="#b9bcc6" font-size="14">SYSTEM DIAGRAM</text>
 
 </svg>

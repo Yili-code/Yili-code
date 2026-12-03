@@ -8,19 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OWNER = "https://github.com/Yili-code/"
 PORTFOLIO = "https://yili-code.github.io/"
 COLORS = {
-    "light": ("#eef6f5", "#ffffff", "#102c32", "#36555c", "#006453", "#a5c2bd"),
-    "dark": ("#0b1821", "#10232d", "#eaf5f8", "#adc7ce", "#81e2d0", "#35545b"),
+    "light": ("#f5f5f6", "#ffffff", "#202126", "#51525a", "#9e3443", "#d4d4d9"),
+    "dark": ("#101114", "#17191e", "#f3f3f5", "#b9bcc6", "#e77a87", "#333640"),
 }
-
-# Each diagram illustrates the mechanism of the corresponding project.
-DIAGRAMS = {
-    "queue": '<path d="M5 25h17m18 0h17m18 0h17"/><rect x="22" y="17" width="18" height="16" rx="2"/><rect x="57" y="17" width="18" height="16" rx="2"/><path d="m87 20 5 5-5 5"/>',
-    "sources": '<path d="M8 8h15v10H8zm0 27h15v10H8zm15-22 29 13m-29 14 29-14m0 0h37"/><circle cx="57" cy="26" r="8"/>',
-    "schedule": '<path d="M8 32h84m-73-12v12m26-19v19m31-24v24"/><circle cx="19" cy="32" r="4"/><circle cx="45" cy="32" r="4"/><circle cx="76" cy="32" r="4"/>',
-    "graph": '<path d="m16 37 33-25 34 25H16m33-25v25"/><circle cx="16" cy="37" r="4"/><circle cx="49" cy="12" r="4"/><circle cx="83" cy="37" r="4"/>',
-    "recall": '<path d="M8 39h84M20 39V22m19 17V16m23 23V10m28 29V4"/><circle cx="20" cy="22" r="3"/><circle cx="39" cy="16" r="3"/><circle cx="62" cy="10" r="3"/><circle cx="90" cy="4" r="3"/>',
-}
-
 
 def picture(name, alt):
     return (
@@ -41,19 +31,19 @@ def svg_document(width, height, title, body):
 
 def hero(theme):
     dark = theme == "dark"
-    bg = "#070F1D" if dark else "#102641"
-    ink = "#F2F8FE"
-    muted = "#B9CBDC"
-    mint = "#6DFFD6"
-    amber = "#FFD681"
-    line = "#34546A"
+    bg = "#101114" if dark else "#202228"
+    ink = "#f3f3f5"
+    muted = "#b9bcc6"
+    signal = "#e77a87"
+    label = "#c9cad0"
+    line = "#333640"
     body = f"""
 <defs>
   <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
     <path d="M24 0H0V24" fill="none" stroke="{line}" opacity=".38"/>
   </pattern>
   <linearGradient id="field" x2="1" y2="1">
-    <stop stop-color="{bg}"/><stop offset="1" stop-color="#123951"/>
+    <stop stop-color="{bg}"/><stop offset="1" stop-color="#202229"/>
   </linearGradient>
   <clipPath id="edge"><rect x="1" y="1" width="898" height="378" rx="14"/></clipPath>
 </defs>
@@ -66,67 +56,159 @@ def hero(theme):
   <rect width="900" height="380" fill="url(#field)"/>
   <rect x="322" width="578" height="380" fill="url(#grid)"/>
   <path d="M322 0v380M0 309h900" stroke="{line}"/>
-  <path d="M0 0h900" stroke="{mint}" stroke-width="5"/>
+  <path d="M32 20h52" stroke="{signal}" stroke-width="2"/>
 </g>
 <rect x="1" y="1" width="898" height="378" rx="14" fill="none" stroke="{line}" stroke-width="2"/>
 <g font-family="Consolas, monospace">
-  <text x="32" y="59" fill="{mint}" font-size="20">YILI-CODE / NTOU</text>
+  <text x="32" y="59" fill="{signal}" font-size="20">YILI-CODE / NTOU</text>
   <text x="25" y="201" fill="{ink}" font-family="Georgia, serif" font-style="italic" font-size="122">YiLi</text>
   <text x="33" y="246" fill="{muted}" font-size="20">BACKEND ENGINEERING</text>
-  <text x="351" y="58" fill="{amber}" font-size="20">CRYPTO FLASH · EVENT PATH</text>
+  <text x="351" y="58" fill="{label}" font-size="20">CRYPTO FLASH · EVENT PATH</text>
   <text x="352" y="345" fill="{muted}" font-size="19">INGEST / FILTER / DELIVER</text>
   <text x="32" y="345" fill="{muted}" font-size="19">SYSTEMS IN MOTION</text>
 </g>
 <g fill="none" stroke-width="2">
   <path d="M352 156h80l76 38h87l46-20h63l20 20h139M352 194h511M352 232h80l76-38m87 0 46 20h63l20-20m-129 0 46 44h129l52-44" stroke="{line}"/>
-  <path d="M352 194h243l46-20h63l20 20h139" stroke="{mint}" stroke-width="3"/>
+  <path d="M352 194h243l46-20h63l20 20h139" stroke="{signal}" stroke-width="3"/>
   <path class="packet" d="M352 194h243l46-20h63l20 20h139" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
 </g>
-<g fill="{bg}" stroke="{mint}" stroke-width="3">
+<g fill="{bg}" stroke="{signal}" stroke-width="3">
   <circle cx="433" cy="194" r="18"/><circle cx="595" cy="194" r="18"/><circle cx="779" cy="194" r="18"/>
 </g>
-<g fill="{mint}"><circle cx="433" cy="194" r="5"/><circle cx="595" cy="194" r="5"/><circle cx="779" cy="194" r="5"/></g>
+<g fill="{signal}"><circle cx="433" cy="194" r="5"/><circle cx="595" cy="194" r="5"/><circle cx="779" cy="194" r="5"/></g>
 <g font-family="Consolas, monospace" fill="{ink}" font-size="19" text-anchor="middle">
   <text x="433" y="265">FEEDS</text><text x="595" y="265">QUEUE</text><text x="779" y="265">TELEGRAM</text>
 </g>"""
     return svg_document(900, 380, "YiLi · Crypto Flash event path from feeds through a queue to Telegram", body)
 
 
-CARD_DETAILS = {
-    "queue": ("#4DE6C2", "#00715B", "Feeds → queue → delivery"),
-    "sources": ("#F5C673", "#82500A", "Official records → rules → reasons"),
-    "schedule": ("#9BBEFF", "#244983", "Tasks → deadlines → plan"),
-    "graph": ("#E7AAEE", "#813485", "Debt graph → constrained settlement"),
-    "recall": ("#F6B299", "#8D472F", "Capture → recall → next review"),
+CAPTIONS = {
+    "queue": "MARKET SIGNAL DELIVERY",
+    "sources": "EVIDENCE-BASED MATCHING",
+    "schedule": "DEADLINE PLANNING",
+    "graph": "CAPACITY-CONSTRAINED SETTLEMENT",
+    "recall": "RECALL-GRADED REVIEW",
 }
 
 
+def station(x, y, width, label, detail):
+    return f"""
+<g transform="translate({x} {y})">
+  <rect width="{width}" height="59" rx="5" class="station"/>
+  <text x="12" y="23" class="label">{label}</text>
+  <text x="12" y="44" class="detail">{detail}</text>
+</g>"""
+
+
+def project_panel(kind):
+    if kind == "queue":
+        return (
+            '<path class="trace" d="M41 139h81l26-25 28 13 23-28 33 12 26-28h56l38 35h95l39-34h180l32 34h132"/>'
+            '<path class="aux" d="M41 159h194l23-25h119l22 25h219l43-20h169"/>'
+            + station(43, 72, 167, "INPUT", "WebSocket / RSS")
+            + station(271, 66, 181, "QUEUE", "bounded buffer")
+            + station(489, 75, 166, "FILTER", "event context")
+            + station(703, 68, 152, "DELIVERY", "Telegram")
+            + '<path class="trace" d="M778 127v39H372v-41"/><text x="492" y="188" class="detail">rate-limit retry</text>'
+        )
+    if kind == "sources":
+        return (
+            '<path class="trace" d="M209 80h115l72 32m-187 43h115l72-43m174 0h96"/>'
+            + station(44, 51, 165, "OFFICIAL SOURCES", "agency records")
+            + station(44, 126, 165, "APPLICANT DATA", "known conditions")
+            + station(396, 83, 174, "ELIGIBILITY", "rule evaluation")
+            + station(666, 82, 190, "REASON + SOURCE", "traceable result")
+            + '<path class="aux" d="M481 142v39h280v-40"/><text x="531" y="204" class="detail">unknown conditions stay explicit</text>'
+        )
+    if kind == "schedule":
+        return (
+            '<path class="trace" d="M42 167h803m-532 0v-35m237 35v-66m233 66v-98"/>'
+            '<path class="aux" d="M180 167V70m195 97V70m195 97V70m195 97V70"/>'
+            + station(45, 76, 184, "TASK INBOX", "Telegram input")
+            + station(260, 73, 168, "BREAK DOWN", "work units")
+            + station(489, 42, 168, "PLACE WORK", "available time")
+            + '<path class="trace" d="m771 38 30 12-30 12zm0 0v103"/><text x="697" y="195" class="label">DEADLINE</text>'
+        )
+    if kind == "graph":
+        return (
+            '<path class="aux" d="m102 150 106-83 119 83H102m106-83v83"/>'
+            '<path class="trace" d="m588 150 106-83 119 83m-119-83v83"/>'
+            '<path class="trace" d="M380 110h111m-10-10 10 10-10 10"/>'
+            '<g class="nodes"><circle cx="102" cy="150" r="9"/><circle cx="208" cy="67" r="9"/><circle cx="327" cy="150" r="9"/><circle cx="588" cy="150" r="9"/><circle cx="694" cy="67" r="9"/><circle cx="813" cy="150" r="9"/></g>'
+            '<text x="97" y="190" class="label">ORIGINAL OBLIGATIONS</text><text x="580" y="190" class="label">SIMPLIFIED PLAN</text>'
+        )
+    return (
+        '<path class="trace" d="M197 151h618m-527 0v-31m130 31v-51m163 51V76m195 75V50"/>'
+        '<path class="aux" d="M288 120l130-20 163-24 195-26"/>'
+        '<g class="nodes"><circle cx="288" cy="120" r="7"/><circle cx="418" cy="100" r="7"/><circle cx="581" cy="76" r="7"/><circle cx="776" cy="50" r="7"/></g>'
+        + station(45, 97, 142, "FLASHCARD", "cue → recall")
+        + '<text x="257" y="181" class="detail">first review</text><text x="706" y="181" class="detail">later review</text>'
+    )
+
+
 def card(project, theme):
-    bg, panel, ink, muted, _, line = COLORS[theme]
-    dark_accent, light_accent, caption = CARD_DETAILS[project["diagram"]]
-    accent = dark_accent if theme == "dark" else light_accent
-    sketch = DIAGRAMS[project["diagram"]]
+    bg, panel, ink, muted, accent, line = COLORS[theme]
+    kind = project["diagram"]
     body = f"""
 <defs>
-  <pattern id="diagram-grid" width="16" height="16" patternUnits="userSpaceOnUse">
-    <path d="M16 0H0V16" fill="none" stroke="{line}" opacity=".55"/>
+  <pattern id="cells" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="{line}" opacity=".78"/>
   </pattern>
 </defs>
-<rect x="1" y="1" width="898" height="184" rx="14" fill="{bg}" stroke="{line}" stroke-width="2"/>
-<path d="M27 28v128" stroke="{accent}" stroke-width="4" stroke-linecap="round"/>
-<rect x="619" y="18" width="250" height="150" rx="10" fill="{panel}" stroke="{line}"/>
-<rect x="620" y="19" width="248" height="148" rx="10" fill="url(#diagram-grid)"/>
-<g transform="translate(657 50) scale(1.75)" fill="{panel}" stroke="{accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  {sketch}
-</g>
-<g font-family="Consolas, monospace">
-  <text x="53" y="51" fill="{accent}" font-size="20">{escape(project["status"].upper())}</text>
-  <text x="50" y="108" fill="{ink}" font-weight="700" font-size="52">{escape(project["name"])}</text>
-  <text x="54" y="153" fill="{muted}" font-size="23">{escape(caption)}</text>
-</g>
-<path d="M831 50l15-15m-11 0h11v11" fill="none" stroke="{accent}" stroke-width="2"/>
+<style>
+  text {{font-family:Consolas,monospace}}
+  .trace {{fill:none;stroke:{muted};stroke-width:2;stroke-linecap:round}}
+  .aux {{fill:none;stroke:{muted};stroke-opacity:.68;stroke-width:1.25;stroke-dasharray:4 5}}
+  .station {{fill:{panel};stroke:{line};stroke-width:1.4}}
+  .nodes {{fill:{panel};stroke:{accent};stroke-width:1.4}}
+  .label {{fill:{ink};font-size:15px;font-weight:bold}}
+  .detail {{fill:{muted};font-size:14px}}
+</style>
+<rect x="1" y="1" width="898" height="314" rx="13" fill="{bg}" stroke="{line}" stroke-width="2"/>
+<path d="M24 22h48" stroke="{accent}" stroke-width="4"/>
+<text x="25" y="69" fill="{ink}" font-size="39" font-weight="700">{escape(project["name"])}</text>
+<text x="872" y="58" text-anchor="end" fill="{muted}" font-size="17">{escape(project["status"].upper())}</text>
+<rect x="24" y="89" width="852" height="188" rx="8" fill="{panel}" stroke="{line}"/>
+<rect x="25" y="90" width="850" height="186" rx="7" fill="url(#cells)"/>
+<g transform="translate(31 76) scale(.93)">{project_panel(kind)}</g>
+<text x="25" y="301" fill="{accent}" font-size="15">{CAPTIONS[kind]}</text>
+<text x="873" y="301" text-anchor="end" fill="{muted}" font-size="14">SYSTEM DIAGRAM</text>
 """
-    return svg_document(900, 186, f'{project["name"]}: {caption}', body)
+    return svg_document(900, 316, f'{project["name"]}: {CAPTIONS[kind].lower()}', body)
+
+
+def badge(label, symbol):
+    return svg_document(
+        154, 37, label,
+        f'<rect x="1" y="1" width="152" height="35" rx="4" fill="#191a1f" stroke="#454651"/>'
+        f'<text x="12" y="24" fill="#e77a87" font-family="Consolas,monospace" font-size="16">{symbol}</text>'
+        f'<text x="34" y="24" fill="#f3f3f5" font-family="Consolas,monospace" font-size="16">{label.upper()}</text>',
+    )
+
+
+CONTACTS = (
+    ("portfolio", "Portfolio", "↗", PORTFOLIO),
+    ("linkedin", "LinkedIn", "in", "https://www.linkedin.com/in/%E5%BC%B5%E5%A3%B9%E7%90%86/"),
+    ("email", "Email", "@", "mailto:yili.code@gmail.com"),
+)
+SNAKE_ROOT = "https://raw.githubusercontent.com/Yili-code/Yili-code/output"
+
+
+def contact_bar():
+    links = "\n".join(
+        f'  <a href="{url}"><img alt="{label}" src="./assets/systems/{slug}-badge.svg" width="138"></a>'
+        for slug, label, _, url in CONTACTS
+    )
+    return f'<p>\n{links}\n</p>'
+
+
+def activity():
+    return (
+        '<picture>\n'
+        f'  <source media="(prefers-color-scheme: dark)" srcset="{SNAKE_ROOT}/snake-dark.svg">\n'
+        f'  <img alt="Animated snake tracing public GitHub contributions" src="{SNAKE_ROOT}/snake-light.svg" width="100%">\n'
+        '</picture>'
+    )
 
 
 def render_readme(projects):
@@ -136,7 +218,7 @@ def render_readme(projects):
         "I’m a computer science student at National Taiwan Ocean University. I build tools that "
         "turn noisy inputs into timely action. I work on the parts that keep them useful after "
         "launch: persistent state, failure recovery, and reliable delivery.",
-        f"[Portfolio]({PORTFOLIO}) · [Contact](mailto:yili.code@gmail.com)",
+        contact_bar(),
         "## Selected work",
     ]
     for project in projects:
@@ -147,7 +229,8 @@ def render_readme(projects):
             f"### [{name}]({url})",
             f'<a href="{url}">\n{art}\n</a>',
             f'**{project["status"]}.** {project["problem"]} {project["mechanism"]}',
-            project["evidence"],
+            project["details"],
+            "**Evidence.** {} [{}]({}{})".format(project["evidence"], project["link_label"], url, ("" if project["evidence_path"].startswith("#") else "/") + project["evidence_path"]),
         ])
     blocks.extend([
         "## Open source",
@@ -155,6 +238,9 @@ def render_readme(projects):
         "A UI fix for task instance notes after navigation. Open for review.",
         "- [XERJ Corpus Hub](https://hub.xerj.org/contributors/Yili-code) · Crypto Flash was selected "
         "as a reference implementation and is publicly indexed with attribution.",
+        "## GitHub activity",
+        activity(),
+        "[View contributions on GitHub](https://github.com/Yili-code#js-contribution-activity)",
         "## Collaboration",
         "I’m open to backend engineering opportunities and early-stage product collaborations. "
         f"[See my portfolio]({PORTFOLIO}) or [get in touch](mailto:yili.code@gmail.com).",
@@ -176,6 +262,9 @@ def main():
         outputs[assets / f"hero-{theme}.svg"] = hero(theme)
         for project in projects:
             outputs[assets / f'{project["repo"].lower()}-{theme}.svg'] = card(project, theme)
+
+    for slug, label, symbol, _ in CONTACTS:
+        outputs[ROOT / f"assets/systems/{slug}-badge.svg"] = badge(label, symbol)
 
     for path, content in outputs.items():
         if path.suffix == ".svg":

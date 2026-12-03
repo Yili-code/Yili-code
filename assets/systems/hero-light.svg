@@ -3,10 +3,10 @@
 
 <defs>
   <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-    <path d="M24 0H0V24" fill="none" stroke="#34546A" opacity=".38"/>
+    <path d="M24 0H0V24" fill="none" stroke="#333640" opacity=".38"/>
   </pattern>
   <linearGradient id="field" x2="1" y2="1">
-    <stop stop-color="#102641"/><stop offset="1" stop-color="#123951"/>
+    <stop stop-color="#202228"/><stop offset="1" stop-color="#202229"/>
   </linearGradient>
   <clipPath id="edge"><rect x="1" y="1" width="898" height="378" rx="14"/></clipPath>
 </defs>
@@ -18,28 +18,28 @@
 <g clip-path="url(#edge)">
   <rect width="900" height="380" fill="url(#field)"/>
   <rect x="322" width="578" height="380" fill="url(#grid)"/>
-  <path d="M322 0v380M0 309h900" stroke="#34546A"/>
-  <path d="M0 0h900" stroke="#6DFFD6" stroke-width="5"/>
+  <path d="M322 0v380M0 309h900" stroke="#333640"/>
+  <path d="M32 20h52" stroke="#e77a87" stroke-width="2"/>
 </g>
-<rect x="1" y="1" width="898" height="378" rx="14" fill="none" stroke="#34546A" stroke-width="2"/>
+<rect x="1" y="1" width="898" height="378" rx="14" fill="none" stroke="#333640" stroke-width="2"/>
 <g font-family="Consolas, monospace">
-  <text x="32" y="59" fill="#6DFFD6" font-size="20">YILI-CODE / NTOU</text>
-  <text x="25" y="201" fill="#F2F8FE" font-family="Georgia, serif" font-style="italic" font-size="122">YiLi</text>
-  <text x="33" y="246" fill="#B9CBDC" font-size="20">BACKEND ENGINEERING</text>
-  <text x="351" y="58" fill="#FFD681" font-size="20">CRYPTO FLASH · EVENT PATH</text>
-  <text x="352" y="345" fill="#B9CBDC" font-size="19">INGEST / FILTER / DELIVER</text>
-  <text x="32" y="345" fill="#B9CBDC" font-size="19">SYSTEMS IN MOTION</text>
+  <text x="32" y="59" fill="#e77a87" font-size="20">YILI-CODE / NTOU</text>
+  <text x="25" y="201" fill="#f3f3f5" font-family="Georgia, serif" font-style="italic" font-size="122">YiLi</text>
+  <text x="33" y="246" fill="#b9bcc6" font-size="20">BACKEND ENGINEERING</text>
+  <text x="351" y="58" fill="#c9cad0" font-size="20">CRYPTO FLASH · EVENT PATH</text>
+  <text x="352" y="345" fill="#b9bcc6" font-size="19">INGEST / FILTER / DELIVER</text>
+  <text x="32" y="345" fill="#b9bcc6" font-size="19">SYSTEMS IN MOTION</text>
 </g>
 <g fill="none" stroke-width="2">
-  <path d="M352 156h80l76 38h87l46-20h63l20 20h139M352 194h511M352 232h80l76-38m87 0 46 20h63l20-20m-129 0 46 44h129l52-44" stroke="#34546A"/>
-  <path d="M352 194h243l46-20h63l20 20h139" stroke="#6DFFD6" stroke-width="3"/>
+  <path d="M352 156h80l76 38h87l46-20h63l20 20h139M352 194h511M352 232h80l76-38m87 0 46 20h63l20-20m-129 0 46 44h129l52-44" stroke="#333640"/>
+  <path d="M352 194h243l46-20h63l20 20h139" stroke="#e77a87" stroke-width="3"/>
   <path class="packet" d="M352 194h243l46-20h63l20 20h139" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
 </g>
-<g fill="#102641" stroke="#6DFFD6" stroke-width="3">
+<g fill="#202228" stroke="#e77a87" stroke-width="3">
   <circle cx="433" cy="194" r="18"/><circle cx="595" cy="194" r="18"/><circle cx="779" cy="194" r="18"/>
 </g>
-<g fill="#6DFFD6"><circle cx="433" cy="194" r="5"/><circle cx="595" cy="194" r="5"/><circle cx="779" cy="194" r="5"/></g>
-<g font-family="Consolas, monospace" fill="#F2F8FE" font-size="19" text-anchor="middle">
+<g fill="#e77a87"><circle cx="433" cy="194" r="5"/><circle cx="595" cy="194" r="5"/><circle cx="779" cy="194" r="5"/></g>
+<g font-family="Consolas, monospace" fill="#f3f3f5" font-size="19" text-anchor="middle">
   <text x="433" y="265">FEEDS</text><text x="595" y="265">QUEUE</text><text x="779" y="265">TELEGRAM</text>
 </g>
 </svg>

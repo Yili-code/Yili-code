@@ -6,7 +6,10 @@
     "problem": "Turn high-volume market updates into timely Telegram context.",
     "mechanism": "Bounded queues, WebSocket recovery, and rate-limit retries.",
     "evidence": "The repository includes output screenshots and an operating case study.",
-    "diagram": "queue"
+    "diagram": "queue",
+    "details": "The pipeline reconnects stalled streams and keeps delivery limits separate from ingestion. Telegram output includes alerts and digests, with a searchable view of recent context.",
+    "link_label": "See Telegram output",
+    "evidence_path": "blob/main/docs/demo.md"
   },
   {
     "name": "WelfareBridge",
@@ -15,7 +18,10 @@
     "problem": "Help people find Taiwanese welfare programs and see why they may qualify.",
     "mechanism": "Official-source ingestion, rule-based matching, and source references.",
     "evidence": "The public integration log documents backend and browser tests from September 2026.",
-    "diagram": "sources"
+    "diagram": "sources",
+    "details": "A Next.js interface and FastAPI backend combine searchable official records with eligibility rules. Known, missing, and uncertain conditions remain distinct, so users can inspect the reason and check the original notice.",
+    "link_label": "Read the integration test notes",
+    "evidence_path": "blob/main/docs/integration-verification.md"
   },
   {
     "name": "Chronos",
@@ -24,7 +30,10 @@
     "problem": "Turn natural-language tasks and deadlines into a usable plan.",
     "mechanism": "Telegram task input, persistent state, and deadline-based planning.",
     "evidence": "The repository documents local setup and verification.",
-    "diagram": "schedule"
+    "diagram": "schedule",
+    "details": "Chronos accepts tasks from Telegram, stores state across sessions, and helps work backward from deadlines to break down larger assignments. The repository documents the dashboard, deployment options, and local checks.",
+    "link_label": "See setup and verification",
+    "evidence_path": "#文件與驗證"
   },
   {
     "name": "ClearGraph",
@@ -33,7 +42,10 @@
     "problem": "Simplify group debts while respecting settlement limits.",
     "mechanism": "Capacity-constrained graph optimization and multi-party transaction signing.",
     "evidence": "The repository records solver tests and an offline signed-transaction demo.",
-    "diagram": "graph"
+    "diagram": "graph",
+    "details": "The solver reduces overlapping obligations within settlement constraints. A local signing demo binds the parties to one transaction message and preserves an unresolved state without a finalized chain receipt.",
+    "link_label": "Read the solver and signing test record",
+    "evidence_path": "blob/main/evidence-validation.txt"
   },
   {
     "name": "Mnemosyne",
@@ -42,6 +54,9 @@
     "problem": "Bring new vocabulary back when it is time to recall it.",
     "mechanism": "Structured flashcards and recall-graded spaced repetition.",
     "evidence": "The repository includes screenshots from the deployed owner-only workflow.",
-    "diagram": "recall"
+    "diagram": "recall",
+    "details": "The bot turns a word into a structured Traditional Chinese flashcard and schedules later prompts from the learner’s recall grade. Its case study documents card generation, storage, and the review loop.",
+    "link_label": "See the deployed workflow screenshots",
+    "evidence_path": "#product-flow"
   }
 ]
