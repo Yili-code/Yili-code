@@ -12,11 +12,11 @@ COLORS = {
     "dark": ("#101114", "#17191e", "#f3f3f5", "#b9bcc6", "#e77a87", "#333640"),
 }
 
-def picture(name, alt):
+def picture(name, alt, width="100%"):
     return (
         '<picture>\n'
         f'  <source media="(prefers-color-scheme: dark)" srcset="./assets/systems/{name}-dark.svg">\n'
-        f'  <img alt="{escape(alt)}" src="./assets/systems/{name}-light.svg" width="100%">\n'
+        f'  <img alt="{escape(alt)}" src="./assets/systems/{name}-light.svg" width="{width}">\n'
         '</picture>'
     )
 
@@ -224,7 +224,7 @@ def contact_bar():
         f'  <a href="{url}"><img alt="{label}" src="./assets/systems/{slug}-badge.svg" width="138"></a>'
         for slug, label, _, url in CONTACTS
     )
-    return f'<p>\n{links}\n</p>'
+    return f'<p align="center">\n{links}\n</p>'
 
 
 def activity():
@@ -236,40 +236,64 @@ def activity():
     )
 
 
+def project_grid(projects):
+    rows = []
+    for start in range(0, len(projects), 2):
+        cards = []
+        for project in projects[start:start + 2]:
+            name, repo = project["name"], project["repo"]
+            art = picture(repo.lower(), f'{name}: {project["problem"]}', width="49%")
+            cards.append(f'<a href="{OWNER}{repo}">{art}</a>')
+        rows.append("<p>\n" + "\n".join(cards) + "\n</p>")
+    return rows
+
+
+def project_details(project):
+    name, repo = project["name"], project["repo"]
+    url = f"{OWNER}{repo}"
+    path = project["evidence_path"]
+    evidence_url = url + (path if path.startswith("#") else f"/{path}")
+    return "\n\n".join([
+        f'**[{name}]({url})** · {project["status"]}',
+        f'{project["problem"]} {project["mechanism"]} {project["details"]}',
+        f'**Evidence.** {project["evidence"]} [{project["link_label"]}]({evidence_url})',
+    ])
+
+
 def render_readme(projects):
-    blocks = [
-        picture("hero", "YiLi · Backend systems and product engineering"),
-        "# I build reliable backend systems for everyday decisions",
+    overview = (
+        "**I build reliable backend systems for everyday decisions.** "
         "I’m a computer science student at National Taiwan Ocean University. I build tools that "
         "turn noisy inputs into timely action. I work on the parts that keep them useful after "
-        "launch: persistent state, failure recovery, and reliable delivery.",
+        "launch: persistent state, failure recovery, and reliable delivery."
+    )
+    details = "\n\n".join(project_details(project) for project in projects)
+    blocks = [
+        picture("hero", "YiLi · Backend systems and product engineering"),
         contact_bar(),
-        "## Selected work",
-    ]
-    for project in projects:
-        name, repo = project["name"], project["repo"]
-        url = f"{OWNER}{repo}"
-        art = picture(repo.lower(), f"{name} repository")
-        blocks.extend([
-            f"### [{name}]({url})",
-            f'<a href="{url}">\n{art}\n</a>',
-            f'**{project["status"]}.** {project["problem"]} {project["mechanism"]}',
-            project["details"],
-            "**Evidence.** {} [{}]({}{})".format(project["evidence"], project["link_label"], url, ("" if project["evidence_path"].startswith("#") else "/") + project["evidence_path"]),
-        ])
-    blocks.extend([
+        overview,
+        "---",
+        "## Projects",
+        *project_grid(projects),
+        f"<details>\n<summary>Project descriptions and evidence</summary>\n\n{details}\n\n</details>",
+        "## Experience",
+        "| Context | Work |\n| :-- | :-- |\n"
+        "| **National Taiwan Ocean University** | B.S. studies in Computer Science |\n"
+        "| **Independent projects** | Python services, Telegram automation, and applications that handle persistent state and scheduled delivery |\n"
+        "| **Team project** | WelfareBridge, an official-source welfare search and eligibility guide |",
         "## Open source",
         "- [Apache Airflow PR #77554](https://github.com/apache/airflow/pull/77554) · "
         "A UI fix for task instance notes after navigation. Open for review.",
         "- [XERJ Corpus Hub](https://hub.xerj.org/contributors/Yili-code) · Crypto Flash was selected "
         "as a reference implementation and is publicly indexed with attribution.",
+        "## Toolkit",
+        "- **Backend** · Python, FastAPI, asyncio, WebSockets\n"
+        "- **Data** · SQLite, Firestore\n"
+        "- **Delivery and verification** · Telegram Bot API, Docker, GitHub Actions, pytest",
         "## GitHub activity",
         activity(),
         "[View contributions on GitHub](https://github.com/Yili-code#js-contribution-activity)",
-        "## Collaboration",
-        "I’m open to backend engineering opportunities and early-stage product collaborations. "
-        f"[See my portfolio]({PORTFOLIO}) or [get in touch](mailto:yili.code@gmail.com).",
-    ])
+    ]
     return "\n\n".join(blocks) + "\n"
 
 
